@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深紅投資有限公司 Deep Red Investment Limited｜澳門價值投資</title>
+<meta name="description" content="深紅投資有限公司（Deep Red Investment Limited）是一家位於澳門的價值投資公司，專注於香港股票市場，並投資債券及房地產。僅運用股東資金或公司銀行貸款進行投資，不對外接受公眾資金。">
+<style>
+  :root{
+    --navy:#0b2a4a;
+    --navy-deep:#081f38;
+    --blue:#1c6fd6;
+    --blue-light:#e8f1fb;
+    --gold:#c9a45c;
+    --ink:#243b53;
+    --muted:#5b7186;
+    --bg:#f6f9fc;
+    --line:#dfe8f2;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:#fff;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{line-height:1.35;font-weight:700;color:var(--navy);}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+  section{padding:88px 0;}
+  .eyebrow{
+    display:inline-block;font-size:.82rem;letter-spacing:.22em;
+    color:var(--blue);font-weight:600;text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .sec-title{font-size:2rem;margin-bottom:14px;}
+  .sec-lead{color:var(--muted);max-width:640px;margin-bottom:48px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .logo-mark{
+    width:40px;height:40px;border-radius:10px;
+    background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:1.05rem;letter-spacing:1px;
+  }
+  .brand-name{font-weight:700;color:var(--navy);font-size:1.05rem;line-height:1.2;}
+  .brand-name small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;letter-spacing:.06em;}
+  .nav-links{display:flex;gap:34px;list-style:none;}
+  .nav-links a{
+    color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500;
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--blue);}
+  .nav-cta{
+    background:var(--blue);color:#fff!important;padding:9px 22px;border-radius:8px;
+    font-size:.9rem!important;
+  }
+  .nav-cta:hover{background:#155cb4;}
+  .burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--navy);cursor:pointer;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:0;color:#fff;
+    background:
+      radial-gradient(1000px 500px at 85% -10%,rgba(28,111,214,.45),transparent 60%),
+      radial-gradient(800px 500px at -10% 110%,rgba(28,111,214,.25),transparent 55%),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 100%);
+  }
+  .hero-inner{padding:110px 0 90px;max-width:760px;}
+  .hero .tag{
+    display:inline-block;font-size:.8rem;letter-spacing:.2em;color:#a9cdf3;
+    border:1px solid rgba(169,205,243,.35);padding:6px 16px;border-radius:99px;margin-bottom:26px;
+  }
+  .hero h1{color:#fff;font-size:2.9rem;margin-bottom:20px;}
+  .hero h1 span{color:#7fb6ee;}
+  .hero p{color:#c4d6ea;font-size:1.1rem;max-width:620px;margin-bottom:36px;}
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:13px 30px;border-radius:8px;text-decoration:none;
+    font-weight:600;font-size:.98rem;transition:all .2s;
+  }
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 20px rgba(28,111,214,.35);}
+  .btn-primary:hover{background:#2a7ee0;transform:translateY(-2px);}
+  .btn-ghost{border:1px solid rgba(255,255,255,.4);color:#fff;}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);}
+
+  /* Stats strip */
+  .stats{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    margin-top:-52px;position:relative;z-index:5;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    box-shadow:0 16px 40px rgba(11,42,74,.10);
+  }
+  .stat{padding:30px 26px;text-align:center;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat b{display:block;font-size:1.8rem;color:var(--navy);font-weight:800;}
+  .stat b em{font-style:normal;color:var(--blue);}
+  .stat span{font-size:.85rem;color:var(--muted);}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:start;}
+  .about-grid p{color:var(--muted);margin-bottom:18px;}
+  .about-points{list-style:none;display:grid;gap:18px;margin-top:8px;}
+  .about-points li{
+    display:flex;gap:16px;background:var(--bg);border:1px solid var(--line);
+    border-radius:12px;padding:20px 22px;
+  }
+  .about-points .icon{
+    flex:none;width:44px;height:44px;border-radius:10px;
+    background:var(--blue-light);color:var(--blue);
+    display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  }
+  .about-points b{display:block;color:var(--navy);margin-bottom:2px;}
+  .about-points span{font-size:.9rem;color:var(--muted);}
+
+  /* ---------- Business ---------- */
+  #business{background:var(--bg);}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:36px 30px;transition:all .25s;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(11,42,74,.12);border-color:transparent;}
+  .card .icon{
+    width:56px;height:56px;border-radius:14px;margin-bottom:22px;
+    background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  }
+  .card h3{font-size:1.2rem;margin-bottom:12px;}
+  .card p{font-size:.94rem;color:var(--muted);}
+  .note-bar{
+    margin-top:34px;background:var(--navy);color:#cfe0f2;border-radius:12px;
+    padding:20px 28px;display:flex;gap:16px;align-items:flex-start;font-size:.95rem;
+  }
+  .note-bar::before{content:"ⓘ";color:#7fb6ee;font-size:1.2rem;flex:none;}
+
+  /* ---------- Performance ---------- */
+  .perf-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .perf-table{width:100%;border-collapse:collapse;font-size:.96rem;}
+  .perf-table th,.perf-table td{padding:16px 18px;text-align:right;border-bottom:1px solid var(--line);}
+  .perf-table th:first-child,.perf-table td:first-child{text-align:left;}
+  .perf-table thead th{color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.05em;}
+  .perf-table td b{font-weight:700;}
+  .up{color:#0f8a4d;font-weight:700;}
+  .perf-table tfoot td{font-size:.8rem;color:var(--muted);border-bottom:none;}
+  .chart-box{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:32px;}
+  .chart-box h3{font-size:1.05rem;margin-bottom:6px;}
+  .chart-box .sub{font-size:.82rem;color:var(--muted);margin-bottom:24px;}
+  .chart{display:flex;gap:56px;justify-content:center;align-items:flex-end;height:220px;padding:0 12px;}
+  .chart .col{display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;max-width:150px;}
+  .chart .bars{display:flex;gap:10px;align-items:flex-end;height:170px;}
+  .bar{width:44px;border-radius:6px 6px 0 0;position:relative;}
+  .bar.roe{background:linear-gradient(180deg,var(--blue),#3f8de0);}
+  .bar.hsi{background:linear-gradient(180deg,#9fb3c8,#c2d2e2);}
+  .bar .val{
+    position:absolute;top:-26px;left:50%;transform:translateX(-50%);
+    font-size:.78rem;font-weight:700;color:var(--navy);white-space:nowrap;
+  }
+  .chart .year{font-weight:700;color:var(--navy);}
+  .legend{display:flex;gap:24px;justify-content:center;margin-top:22px;font-size:.85rem;color:var(--muted);}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:middle;}
+
+  /* ---------- Contact ---------- */
+  #contact{background:linear-gradient(160deg,var(--navy),var(--navy-deep));color:#fff;}
+  #contact .sec-title,#contact h3{color:#fff;}
+  #contact .sec-lead{color:#b9cde3;}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px;}
+  .contact-item{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:12px;padding:30px 28px;transition:background .2s;
+  }
+  .contact-item:hover{background:rgba(255,255,255,.1);}
+  .contact-item .icon{
+    width:48px;height:48px;border-radius:12px;background:rgba(127,182,238,.18);
+    color:#7fb6ee;display:flex;align-items:center;justify-content:center;
+    font-size:1.25rem;margin-bottom:18px;
+  }
+  .contact-item b{display:block;color:#dce9f7;font-size:.86rem;letter-spacing:.1em;margin-bottom:6px;}
+  .contact-item a,.contact-item span.val{color:#fff;font-size:1.12rem;font-weight:600;text-decoration:none;}
+  .contact-item a:hover{color:#7fb6ee;}
+  .contact-item small{display:block;color:#8aa5c2;margin-top:8px;font-size:.82rem;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy-deep);color:#8aa5c2;padding:56px 0 36px;font-size:.85rem;}
+  footer .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:36px;}
+  footer .brand-name{color:#fff;}
+  footer .brand-name small{color:#8aa5c2;}
+  footer h4{color:#dce9f7;font-size:.92rem;margin-bottom:14px;letter-spacing:.08em;}
+  footer ul{list-style:none;display:grid;gap:8px;}
+  footer a{color:#8aa5c2;text-decoration:none;}
+  footer a:hover{color:#fff;}
+  .disclaimer{
+    border-top:1px solid rgba(255,255,255,.1);padding-top:24px;
+    font-size:.78rem;color:#6d87a5;line-height:1.8;
+  }
+  .copyright{margin-top:18px;font-size:.78rem;color:#5b7591;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:none;}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line);}
+    .about-grid,.perf-grid{grid-template-columns:1fr;}
+    .cards,.contact-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:2.1rem;}
+    .nav-links{
+      display:none;position:absolute;top:72px;left:0;right:0;
+      background:#fff;flex-direction:column;padding:20px 24px;gap:18px;
+      border-bottom:1px solid var(--line);
+    }
+    .nav-links.open{display:flex;}
+    .burger{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <div class="logo-mark">深</div>
+      <div class="brand-name">深紅投資有限公司<small>DEEP RED INVESTMENT LIMITED</small></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">關於我們</a></li>
+      <li><a href="#business">投資業務</a></li>
+      <li><a href="#performance">投資表現</a></li>
+      <li><a href="#contact" class="nav-cta">聯絡我們</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="選單">☰</button>
+  </div>
+</header>
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="top" style="padding:0;">
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="tag">澳門 · 價值投資 · 香港股票市場</span>
+      <h1>以價值為錨，<br><span>穿越市場周期</span></h1>
+      <p>深紅投資有限公司（Deep Red Investment Limited）成立於 2019 年，是一家立足澳門的價值投資公司。我們專注於香港股票市場，並投資投資債券及房地產，僅運用股東資金或公司銀行貸款進行投資。</p>
+      <div class="hero-btns">
+        <a href="#performance" class="btn btn-primary">查看投資表現</a>
+        <a href="#about" class="btn btn-ghost">了解公司理念</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Stats ================= -->
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>2019</b><span>公司成立年份</span></div>
+    <div class="stat"><b><em>56.77%</em></b><span>2025 年淨資產收益率</span></div>
+    <div class="stat"><b>8<span style="font-size:1rem;">+</span></b><span>基金管理年資</span></div>
+    <div class="stat"><b><em>100%</em></b><span>股東資金投資 · 不接受公眾資金</span></div>
+  </div>
+</div>
+
+<!-- ================= About ================= -->
+<section id="about">
+  <div class="wrap">
+    <span class="eyebrow">About Us</span>
+    <h2 class="sec-title">關於我們</h2>
+    <div class="about-grid">
+      <div>
+        <p>深紅投資有限公司（Deep Red Investment Limited）於 2019 年在澳門成立，是一家以價值投資為核心理念的投资公司。我們深信市場短期是投票機、長期是衡量機，堅持以低於內在價值的價格買入優質資產，耐心等待價值實現。</p>
+        <p>公司創辦團隊擁有逾 8 年基金管理及投資經驗，長期深耕香港股票市場，對大中華區企業的基本面研究有深入理解。我們以股東資金進行投資，與股東利益完全一致。</p>
+        <p>根據澳門金融管理局 2019 年 1 月 10 日電郵（編號：033/2019-AMCM-DSB）確認，本公司僅運用股東資金或銀行貸款進行投資，不屬澳門金融管理局的監管範圍。</p>
+      </div>
+      <ul class="about-points">
+        <li>
+          <div class="icon">◎</div>
+          <div><b>價值投資理念</b><span>聚焦企業內在價值，安全邊際優先，長期持有優質資產。</span></div>
+        </li>
+        <li>
+          <div class="icon">◈</div>
+          <div><b>專注香港市場</b><span>深耕港股研究，發掘被市場低估的優質企業。</span></div>
+        </li>
+        <li>
+          <div class="icon">▣</div>
+          <div><b>與股東利益一致</b><span>僅以股東資金及公司銀行貸款投資，不對外接受公眾資金。</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Business ================= -->
+<section id="business">
+  <div class="wrap">
+    <span class="eyebrow">Our Business</span>
+    <h2 class="sec-title">投資業務</h2>
+    <p class="sec-lead">公司業務涵蓋股票、債券及房地產三大資產類別，嚴守價值投資紀律，追求長期穩健的資本增值。</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">股</div>
+        <h3>股票投資</h3>
+        <p>專注香港股票市場，以基本面分析為本，深入研究所投資企業的商業模式、財務狀況與管理層質素，在價格低於內在價值時買入並長期持有。</p>
+      </div>
+      <div class="card">
+        <div class="icon">債</div>
+        <h3>債券投資</h3>
+        <p>配置優質債券，兼顧收益與資本安全，作為組合的穩定器，平衡整體投資組合的風險與回報。</p>
+      </div>
+      <div class="card">
+        <div class="icon">地</div>
+        <h3>房地產投資</h3>
+        <p>審慎評估房地產項目的地段、估值與現金流，選擇具備長期增值潛力的物業進行投資。</p>
+      </div>
+    </div>
+    <div class="note-bar">
+      本公司僅運用股東資金或公司銀行貸款進行投資，<b>不會對外接受公眾資金投資</b>。
+    </div>
+  </div>
+</section>
+
+<!-- ================= Performance ================= -->
+<section id="performance">
+  <div class="wrap">
+    <span class="eyebrow">Performance</span>
+    <h2 class="sec-title">投資表現</h2>
+    <p class="sec-lead">我們以實際成績驗證價值投資的威力。以下為公司近年淨資產收益率與同期恆生指數表現對比。</p>
+    <div class="perf-grid">
+      <table class="perf-table">
+        <thead>
+          <tr><th>年度</th><th>淨資產收益率</th><th>恆生指數變幅</th><th>相對表現</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2024</td>
+            <td><b>28.50%</b></td>
+            <td>+17.67%</td>
+            <td class="up">▲ +10.83%</td>
+          </tr>
+          <tr>
+            <td>2025</td>
+            <td><b>56.77%</b></td>
+            <td>+27.78%</td>
+            <td class="up">▲ +28.99%</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="4">數據來源：公司內部統計；恆生指數年度變幅截至各年 12 月 31 日。過往表現不代表將來回報。</td></tr>
+        </tfoot>
+      </table>
+      <div class="chart-box">
+        <h3>淨資產收益率 vs 恆生指數</h3>
+        <div class="sub">年度對比（%）</div>
+        <div class="chart">
+          <div class="col">
+            <div class="bars">
+              <div class="bar roe" style="height:78.5px;"><span class="val">28.5%</span></div>
+              <div class="bar hsi" style="height:48.6px;"><span class="val">17.7%</span></div>
+            </div>
+            <span class="year">2024</span>
+          </div>
+          <div class="col">
+            <div class="bars">
+              <div class="bar roe" style="height:156px;"><span class="val">56.77%</span></div>
+              <div class="bar hsi" style="height:76.4px;"><span class="val">27.78%</span></div>
+            </div>
+            <span class="year">2025</span>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--blue);"></i>公司淨資產收益率</span>
+          <span><i style="background:#9fb3c8;"></i>恆生指數年度變幅</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Contact ================= -->
+<section id="contact">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#7fb6ee;">Contact</span>
+    <h2 class="sec-title">聯絡我們</h2>
+    <p class="sec-lead">歡迎現有及潛在股東與我們聯絡，了解公司業務與發展方向。</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="icon">✆</div>
+        <b>電話</b>
+        <a href="tel:+85366633160">+853 6663 3160</a>
+        <small>澳門（+853）</small>
+      </div>
+      <div class="contact-item">
+        <div class="icon">✉</div>
+        <b>電郵</b>
+        <a href="/cdn-cgi/l/email-protection#dfadbea6b3b0e9ef9fb8b2beb6b3f1bcb0b2"><span class="__cf_email__" data-cfemail="e496859d888bd2d4a48389858d88ca878b89">[email&#160;protected]</span></a>
+        <small>一般查詢及股東聯絡</small>
+      </div>
+      <div class="contact-item">
+        <div class="icon">⚑</div>
+        <b>地址</b>
+        <span class="val">中國澳門</span>
+        <small>詳細地址請以商業登記資料為準</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand" style="margin-bottom:14px;">
+          <div class="logo-mark">深</div>
+          <div class="brand-name">深紅投資有限公司<small>DEEP RED INVESTMENT LIMITED</small></div>
+        </div>
+        <p style="max-width:320px;">立足澳門，以價值投資為核心，專注香港股票市場。</p>
+      </div>
+      <div>
+        <h4>網站導覽</h4>
+        <ul>
+          <li><a href="#about">關於我們</a></li>
+          <li><a href="#business">投資業務</a></li>
+          <li><a href="#performance">投資表現</a></li>
+          <li><a href="#contact">聯絡我們</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>聯絡</h4>
+        <ul>
+          <li><a href="tel:+85366633160">+853 6663 3160</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#e09281998c8fd6d0a0878d81898cce838f8d"><span class="__cf_email__" data-cfemail="3745564e5b58010777505a565e5b1954585a">[email&#160;protected]</span></a></li>
+          <li>中國澳門</li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <b style="color:#8aa5c2;">重要聲明：</b>本公司僅運用股東資金或公司銀行貸款進行投資，並不對外接受公眾資金。根據澳門金融管理局 2019 年 1 月 10 日電郵（編號：033/2019-AMCM-DSB）確認，公司所進行的投資不涉及澳門第 32/93/M 號法令《金融體系法律制度》所指的受監管金融活動，不屬澳門金融管理局的監管範圍，亦不涉及該制度所指的預先許可。本網站所載資料僅供參考，不構成任何投資建議或要約。投資涉及風險，過往表現不代表將來回報。
+    </div>
+    <div class="copyright">© 2019–2026 深紅投資有限公司 Deep Red Investment Limited. 保留所有權利。</div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  var burger=document.getElementById('burger');
+  var navLinks=document.getElementById('navLinks');
+  burger.addEventListener('click',function(){navLinks.classList.toggle('open');});
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){navLinks.classList.remove('open');});
+  });
+</script>
+</body>
+</html>
